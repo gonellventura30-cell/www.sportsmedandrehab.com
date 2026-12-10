@@ -490,43 +490,43 @@
 </div>
 </section>
 <section aria-labelledby="evaluation-title" id="evaluation">
+<style>
+#evaluation .eval-layout{display:block;max-width:1120px}
+#evaluation .eval-intro{text-align:center;max-width:720px;margin:0 auto 2.5rem}
+#evaluation h2{max-width:none;margin:.6rem auto 1rem}
+#evaluation .eval-intro p{line-height:1.7}
+#evaluation .eval-pane{padding:clamp(1rem,4vw,3rem);border-radius:20px;box-shadow:0 16px 50px #163e3410;max-width:960px;margin:auto;background:#fff}
+#evaluation .eval-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0 0 2rem}
+#evaluation .eval-step{background:#f4f7f4;border:1px solid #e0e8e1;border-radius:12px;padding:1.25rem;line-height:1.5}
+#evaluation .eval-step span{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#163e34;color:white;margin-bottom:.8rem;font-size:.85rem}
+#evaluation .eval-step strong{display:block;margin-bottom:.35rem;color:#163e34}
+#evaluation .eval-step p{margin:0;font-size:.94rem}
+#evaluation .eval-cta{text-align:center;padding:1rem 0}
+#evaluation .eval-cta .button{background:#163e34;color:white;border:1px solid #163e34;padding:1rem 1.8rem;transition:transform .2s,box-shadow .2s}
+#evaluation .eval-cta .button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #163e3426}
+#evaluation .eval-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-bottom:1.2rem;margin-bottom:1.5rem;border-bottom:1px solid #e0e8e1}
+#evaluation .eval-toolbar h3{margin:0}
+#evaluation .eval-toolbar button{border:1px solid #d4dfd6;border-radius:8px;background:white;color:#163e34;padding:.65rem 1rem;font:inherit;cursor:pointer}
+#evaluation .eval-privacy{font-size:.88rem;color:#496458;display:flex;align-items:center;justify-content:center;gap:.5rem;margin:1rem 0 0}
+#evaluation #secure-evaluation{scroll-margin-top:7rem;animation:eval-in .35s ease-out;min-width:0}
+#evaluation [data-secure-form]{width:100%;min-width:0}
+#evaluation iframe{max-width:100%;border:0}
+#evaluation .eval-help{text-align:center;margin:1.5rem auto 0;font-size:.9rem;line-height:1.7}
+@keyframes eval-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){#evaluation .eval-steps{grid-template-columns:1fr;gap:.65rem}#evaluation .eval-step{padding:1rem;display:grid;grid-template-columns:2rem 1fr;column-gap:.8rem}#evaluation .eval-step span{grid-row:span 2;margin:0}#evaluation .eval-step p{grid-column:2}#evaluation .eval-pane{border-radius:14px}#evaluation .eval-cta .button{width:100%}}
+@media(prefers-reduced-motion:reduce){#evaluation #secure-evaluation{animation:none}#evaluation .eval-cta .button{transition:none}}
+</style>
 <div class="wrap eval-layout">
-<div>
-<p class="eyebrow">Before your appointment</p>
-<h2 id="evaluation-title">General Evaluation</h2>
-<p class="eval-copy">Request an appointment for EMG, nerve conduction studies, musculoskeletal ultrasound, joint injections, pain management, acupuncture, nerve block injections, trigger point injections, or a rehabilitation consultation. Our office will contact you to confirm availability.</p>
-
-<a class="eval-phone" href="tel:+17185447700">Call (718) 544-7700</a>
-</div>
+<div class="eval-intro"><p class="eyebrow">Before your appointment</p><h2 id="evaluation-title">General Evaluation</h2><p>Tell us about your symptoms, preferred services and office location. Our team will contact you to discuss your request and confirm availability.</p></div>
 <div class="eval-pane">
-<form autocomplete="off" id="eval-form" method="dialog">
-<div id="eval-editor">
-
-<div class="eval-fields">
-<label>First name<input autocomplete="off" id="ev-first" maxlength="100" name="first" required=""/></label>
-<label>Last name<input autocomplete="off" id="ev-last" maxlength="100" name="last" required=""/></label>
-<label class="full">Date of birth<input autocomplete="off" id="ev-dob" name="dob" required="" type="date"/></label>
-<label>Phone number<input autocomplete="off" id="ev-phone" maxlength="35" name="phone" required="" type="tel"/></label>
-<label>Email address<input autocomplete="off" id="ev-email" maxlength="254" name="email" required="" type="email"/></label><fieldset class="full ev-group"><legend>Where is your main area of pain?</legend><small>Required. Select all that apply, even if only one applies.</small><div class="ev-choices"><label><input type="checkbox" name="area" value="Neck">Neck</label><label><input type="checkbox" name="area" value="Mid-back">Mid-back</label><label><input type="checkbox" name="area" value="Low back">Low back</label><label><input type="checkbox" name="area" value="Shoulder pain">Shoulder pain</label><label><input type="checkbox" name="area" value="Hip pain">Hip pain</label><label><input type="checkbox" name="area" value="Hand and wrist pain">Hand and wrist pain</label><label><input type="checkbox" name="area" value="Knee pain">Knee pain</label><label><input type="checkbox" name="area" value="Abdominal pain">Abdominal pain</label><label><input type="checkbox" name="area" value="Pelvic pain">Pelvic pain</label><label><input type="checkbox" name="area" value="Nerve-related pain">Nerve-related pain</label><label><input type="checkbox" name="area" value="Other">Other</label></div></fieldset>
-<label class="full">When did your pain start?<input id="ev-onset" name="onset" type="date"><small>An approximate date is fine.</small></label>
-<label class="full">How did your pain begin?<textarea id="ev-story" name="story" maxlength="3000" rows="3" aria-describedby="story-help"></textarea><small id="story-help">If you were injured, briefly describe what happened.</small></label>
-<fieldset class="full ev-group"><legend>Which services are you interested in?</legend><small>Select one or more services.</small><div class="ev-choices"><label><input type="checkbox" name="service" value="Pain management">Pain management</label><label><input type="checkbox" name="service" value="Acupuncture">Acupuncture</label><label><input type="checkbox" name="service" value="Electromyography (EMG)">Electromyography (EMG)</label><label><input type="checkbox" name="service" value="Nerve block injections">Nerve block injections</label><label><input type="checkbox" name="service" value="Trigger point injections">Trigger point injections</label><label><input type="checkbox" name="service" value="Joint injections">Joint injections</label><label><input type="checkbox" name="service" value="Musculoskeletal ultrasound">Musculoskeletal ultrasound</label><label><input type="checkbox" name="service" value="Nerve conduction studies">Nerve conduction studies</label><label><input type="checkbox" name="service" value="Rehabilitation consultation">Rehabilitation consultation</label><label><input type="checkbox" name="service" value="Other">Other</label></div></fieldset><fieldset class="full ev-group"><legend>Which offices would you prefer to visit?</legend><small>Select one or more offices.</small><div class="ev-choices"><label><input type="checkbox" name="office" value="Forest Hills (Queens)">Forest Hills (Queens)</label><label><input type="checkbox" name="office" value="Rego Park">Rego Park</label><label><input type="checkbox" name="office" value="Newark">Newark</label></div></fieldset></div>
-<button class="button eval-action" type="submit">Review request</button>
-</div>
-</form>
-<div class="eval-review" hidden="" id="eval-review">
-<h3 tabindex="-1">Review your appointment request</h3>
-<p class="eval-note">Check your details before finishing the demo.</p>
-<dl></dl>
-<div hidden="" id="eval-verify"></div>
-
-<button class="button" disabled="" hidden="" id="eval-send" type="button">Send request to the office</button>
-<button class="eval-back" id="eval-edit" type="button">Edit details</button>
-</div>
-<p id="eval-status" role="status" tabindex="-1"></p>
-</div>
-</div>
-</section>
+<div id="evaluation-start">
+<div class="eval-steps"><div class="eval-step"><span>01</span><strong>About you</strong><p>Provide your contact information.</p></div><div class="eval-step"><span>02</span><strong>Your condition</strong><p>Tell us about your symptoms and care needs.</p></div><div class="eval-step"><span>03</span><strong>Next steps</strong><p>Our office will contact you about your request.</p></div></div>
+<div class="eval-cta"><button type="button" class="button" id="start-evaluation" aria-expanded="false" aria-controls="secure-evaluation">Start Your Evaluation &nbsp; →</button><p class="eval-privacy">Secure form provided by Hushmail</p></div></div>
+<div id="secure-evaluation" hidden><div class="eval-toolbar"><div><p class="eyebrow">Patient information</p><h3>Complete your evaluation</h3></div><button type="button" id="close-evaluation">Hide form</button></div><div data-secure-form="intakes-1962" data-secure-form-transparent-background="true"></div><p id="secure-load-error" role="alert" hidden>Unable to load the secure form. Please call our office.</p></div>
+</div><p class="eval-help">Need assistance? <a class="eval-phone" href="tel:+17185447700">Call (718) 544-7700</a><br>For medical emergencies, call 911.</p></div>
+<script>
+(function(){const start=document.getElementById('evaluation-start'),button=document.getElementById('start-evaluation'),panel=document.getElementById('secure-evaluation');let loaded=false;button.addEventListener('click',()=>{panel.hidden=false;start.hidden=true;button.setAttribute('aria-expanded','true');if(!loaded){loaded=true;const script=document.createElement('script');script.src='https://hushforms.com/f/public/javascript/embed-hush-form.js';script.onerror=()=>{document.getElementById('secure-load-error').hidden=false;loaded=false;script.remove()};document.getElementById('secure-load-error').hidden=true;document.body.appendChild(script)}panel.tabIndex=-1;panel.focus({preventScroll:true});panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});document.getElementById('close-evaluation').addEventListener('click',()=>{panel.hidden=true;start.hidden=false;button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});start.scrollIntoView({block:'center',behavior:'auto'})})})();
+</script></section>
 <section aria-labelledby="contact-title" class="contact on-dark" id="contact">
 <div class="wrap contact-inner reveal">
 <div><p class="eyebrow">Consultations</p><h2 id="contact-title">Let’s plan your first visit.</h2><p>Call Dr. Gasalberti’s office to request an appointment, or email us with a scheduling question.</p></div>
@@ -925,83 +925,6 @@ Roboto font software, Copyright Google Inc. Apache License 2.0.
    See the License for the specific language governing permissions and
    limitations under the License.
  -->
-<script>
-/* WEBSITE CONFIGURATION: replace the blank value with the HTTPS URL of your
-   HIPAA-enabled form provider (e.g. Hushmail secure form). Configure office notifications to intakes@sportsmedandrehab.com
-   inside that provider; do not send PHI by mailto or URL query. */
-window.SMR_SECURE_FORM_URL = '';
-(() => {
-  const form = document.querySelector('#eval-form');
-  const editor = document.querySelector('#eval-editor');
-  const review = document.querySelector('#eval-review');
-  const fields = [...editor.querySelectorAll('input, select, textarea')];
-  const status = document.querySelector('#eval-status');
-  const edit = document.querySelector('#eval-edit');
-  const send = document.querySelector('#eval-send');
-  const now = new Date();
-  const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
-  form.elements.dob.max = today;
-  form.elements.onset.max = today;
-  const raw = window.SMR_SECURE_FORM_URL;
-  let secureUrl = null;
-  try { const u = new URL(raw); if (u.protocol === 'https:') secureUrl = u.href; } catch (_) {}
-  if (secureUrl) {
-    // The secure provider collects the real information; local preview fields are not submitted.
-    editor.hidden = true;
-    review.hidden = false;
-    review.querySelector('h3').textContent = 'General Evaluation';
-    review.querySelector('.eval-note').textContent = 'Continue to our secure appointment form. Your information will be submitted directly to the practice through our secure form provider.';
-    edit.hidden = true;
-    send.hidden = false;
-    send.disabled = false;
-    send.textContent = 'Continue to secure appointment form';
-    send.addEventListener('click', () => { window.location.assign(secureUrl); });
-    document.querySelector('#eval-verify').hidden = true;
-  } else {
-    const sampleFields = {first:'Jamie', last:'Sample', email:'jamie@example.com', phone:'(212) 555-0142', dob:'1980-06-15'};
-    Object.entries(sampleFields).forEach(([name,value]) => { form.elements[name].value = value; });
-    for (const name of ['area', 'service', 'office']) {
-      const choices = [...form.querySelectorAll('input[name="' + name + '"]')];
-      function validateGroup() {
-        choices[0].setCustomValidity(choices.some(choice => choice.checked) ? '' : 'Select at least one option.');
-      }
-      choices.forEach(choice => choice.addEventListener('change', validateGroup));
-      validateGroup();
-    }
-    send.hidden = false;
-    send.disabled = false;
-    send.textContent = 'Finish demo';
-    send.addEventListener('click', () => {
-      form.reset();
-      review.querySelector('dl').replaceChildren();
-      review.hidden = true;
-      status.textContent = 'Demo complete. No appointment request was sent.';
-      status.focus();
-    });
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const answers = new FormData(form);
-      const rows = fields.filter((field, index) => fields.findIndex(other => other.name === field.name) === index).map(field => {
-        const row = document.createElement('div');
-        const term = document.createElement('dt');
-        term.textContent = field.closest("fieldset")?.querySelector("legend").textContent || field.labels[0]?.firstChild?.textContent?.trim() || field.name;
-        const description = document.createElement('dd');
-        description.textContent = answers.getAll(field.name).join(', ').trim() || 'Not specified';
-        row.append(term,description); return row;
-      });
-      review.querySelector('dl').replaceChildren(...rows);
-      editor.hidden = true; review.hidden = false;
-      review.querySelector('h3').focus();
-      status.textContent = '';
-    });
-    edit.addEventListener('click', () => {
-      review.hidden = true; editor.hidden = false;
-      status.textContent = '';
-      fields[0].focus();
-    });
-  }
-})();
-</script>
+
 </body>
 </html>
